@@ -1,0 +1,38 @@
+### - testes da API - com o REST Client
+
+### - Teste se o servidor está funcionando
+GET http://localhost:3000/
+Content-Type: application/json
+
+### - Teste para Cadastrar o Hóspede 1
+POST http://localhost:3000/usuario
+Content-Type: application/json
+
+{
+    "nome": "Adalberto",
+    "cpf": "12345678912",
+    "email": "adalberto@gmail.com",
+    "telefone": "47988776655"
+}
+
+### - Teste Listar 
+GET http://localhost:3000/usuarios
+Content-Type: application/json
+
+### - Teste para Consultar o Hóspede 1
+GET http://localhost:3000/usuario/1
+Content-Type: application/json
+
+### - Teste para Excluir o Hóspede 1
+DELETE http://localhost:3000/usuario/1
+Content-Type: application/json
+
+### - Teste para Atualizar o Hóspede 1
+PUT http://localhost:3000/usuario/1
+Content-Type: application/json
+
+{
+    "nome": "Rodrigo",
+    "cpf": "789.654.321-12",
+    "email": "rodrigo@gmail.com"
+}
