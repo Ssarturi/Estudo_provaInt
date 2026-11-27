@@ -6,7 +6,7 @@ btn_consult.addEventListener('click', (e)=>{
 
     const idUsuario = document.getElementById('id').value
 
-    fetch(`http://localhost:3000/hospede/${idUsuario}`)
+    fetch(`http://localhost:3000/usuario/${idUsuario}`)
     .then(res => res.json())
     .then(dados => {
         resposta.innerHTML = ''

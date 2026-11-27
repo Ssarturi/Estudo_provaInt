@@ -1,8 +1,0 @@
-{
-  "dependencies": {
-    "cors": "^2.8.6",
-    "expres": "^0.0.5",
-    "mysql2": "^3.24.6",
-    "sequelize": "^6.37.8"
-  }
-}
