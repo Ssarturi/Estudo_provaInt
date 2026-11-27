@@ -65,7 +65,7 @@ const atualizar = async (req,res)=>{
     try {
         let dados = await User.findByPk(id)
         if(!dados){
-            res.status(500).json({message: 'Não foi possível achar os dados do usuário'})
+            return res.status(500).json({message: 'Não foi possível achar os dados do usuário'})
         }
         await User.update(valores, {where: {idUsuario: id}})
         dados = await User.findByPk(id)

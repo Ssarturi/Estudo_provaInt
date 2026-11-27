@@ -1,10 +1,10 @@
 let resposta = document.getElementById('resposta')
-let btn_consult = document.getElementById('cadastrar')
+let btn_consult = document.getElementById('btn_consult')
 
 btn_consult.addEventListener('click', (e)=>{
     e.preventDefault()
 
-    const idUsuario = document.getElementById('id')
+    const idUsuario = document.getElementById('id').value
 
     fetch(`http://localhost:3000/hospede/${idUsuario}`)
     .then(res => res.json())
