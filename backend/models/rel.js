@@ -1,16 +1,15 @@
-const User = require('./User')
-const Suco = require('./Suco')
+const Usuario = require('./Usuario')
+const Perfume = require('./Perfume')
 
-User.hasMany(Suco,{
-    foreignKey: 'idUser',
-    as: 'usuarioSuco',
-    onDelete: 'CASCADE'
+Usuario.hasMany(Perfume, {
+    foreignKey: { name: 'idUsuario', allowNull: true },
+    as: 'usuarioPerfume',
+    onDelete: 'SET NULL'
 })
 
-Suco.belongsTo(User,{
-    foreignKey: 'idUser',
-    as: 'sucoUsuario',
-    allowNull: false
+Perfume.belongsTo(Usuario, {
+    foreignKey: { name: 'idUsuario', allowNull: true },
+    as: 'perfumeUsuario'
 })
 
-module.exports = {User, Suco}
+module.exports = {Usuario, Perfume}

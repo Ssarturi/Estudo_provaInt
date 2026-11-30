@@ -1,4 +1,4 @@
-const { User, Suco } = require('./models/rel')
+const { Perfume, Usuario } = require('./models/rel')
 const db = require('./db/conn')
 
 async function syncDataBase() {

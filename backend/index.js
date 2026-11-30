@@ -2,8 +2,8 @@ const express = require('express')
 const cors = require('cors')
 const app = express()
 
-const userController = require('./controller/user.controller')
-const sucoController = require('./controller/suco.controller')
+const UsuarioController = require('./controller/usuario.controller')
+const PerfumeController = require('./controller/perfume.controller')
 const db = require('./db/conn')
 
 const hostname =  'localhost' 
@@ -14,14 +14,11 @@ app.use(express.urlencoded({extended: true}))
 app.use(express.json())
 app.use(cors())
 //------------------------------------------
-//----------------ROTAS---------------------
-app.post('/usuario', userController.cadastrar)
-app.get('/usuarios', userController.listar)
-app.get('/usuario/:id', userController.buscarPorId)
-app.delete('/usuario/:id', userController.excluir)
-app.put('/usuario/:id', userController.atualizar)
+//-----------------ROTAS--------------------
+app.post('/usuario', UsuarioController.cadastrar)
+app.get('/usuario/:id', UsuarioController.buscarPorId)
 
-app.post('/suco', sucoController.cadastrar)
+app.post('/perfume', PerfumeController.cadastrar)
 
 app.get('/',(req,res)=>{
     res.status(200).json({message: 'Aplicação rodando!!!'})

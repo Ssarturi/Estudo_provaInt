@@ -4,7 +4,9 @@
 GET http://localhost:3000/
 Content-Type: application/json
 
-### - Teste para Cadastrar o Hóspede 1
+# ==================== USUÁRIO ====================
+
+### - Cadastrar o usuário 1
 POST http://localhost:3000/usuario
 Content-Type: application/json
 
@@ -15,24 +17,97 @@ Content-Type: application/json
     "telefone": "47988776655"
 }
 
-### - Teste Listar 
-GET http://localhost:3000/usuarios
-Content-Type: application/json
-
-### - Teste para Consultar o Hóspede 1
-GET http://localhost:3000/usuario/1
-Content-Type: application/json
-
-### - Teste para Excluir o Hóspede 1
-DELETE http://localhost:3000/usuario/1
-Content-Type: application/json
-
-### - Teste para Atualizar o Hóspede 1
-PUT http://localhost:3000/usuario/1
+### - Cadastrar o usuário 2
+POST http://localhost:3000/usuario
 Content-Type: application/json
 
 {
-    "nome": "Rodrigo",
-    "cpf": "789.654.321-12",
-    "email": "rodrigo@gmail.com"
+    "nome": "Beatriz",
+    "cpf": "98765432100",
+    "email": "beatriz@gmail.com",
+    "telefone": "47991122334"
+}
+
+### - Cadastrar usuário faltando dados (deve dar erro)
+POST http://localhost:3000/usuario
+Content-Type: application/json
+
+{
+    "nome": "Carlos",
+    "cpf": "11122233344"
+}
+
+### - Cadastrar usuário com CPF repetido (deve dar erro)
+POST http://localhost:3000/usuario
+Content-Type: application/json
+
+{
+    "nome": "Adalberto Copia",
+    "cpf": "12345678912",
+    "email": "outro@gmail.com",
+    "telefone": "47900000000"
+}
+
+### - Buscar o usuário 1
+GET http://localhost:3000/usuario/1
+
+### - Buscar usuário que não existe
+GET http://localhost:3000/usuario/999
+
+# ==================== PERFUME ====================
+
+### - Cadastrar perfume do usuário 1
+POST http://localhost:3000/perfume
+Content-Type: application/json
+
+{
+    "idUsuario": 1,
+    "fragrancia": "Morango",
+    "volume": 100,
+    "qtde": 5,
+    "preco": 89.90
+}
+
+### - Cadastrar perfume do usuário 2
+POST http://localhost:3000/perfume
+Content-Type: application/json
+
+{
+    "idUsuario": 2,
+    "fragrancia": "Madeira",
+    "volume": 50,
+    "qtde": 10,
+    "preco": 129.50
+}
+
+### - Cadastrar perfume sem usuário (só funciona se o idUsuario for opcional no rel.js)
+POST http://localhost:3000/perfume
+Content-Type: application/json
+
+{
+    "fragrancia": "Melancia",
+    "volume": 75,
+    "qtde": 3,
+    "preco": 59.90
+}
+
+### - Cadastrar perfume faltando dados (deve dar erro)
+POST http://localhost:3000/perfume
+Content-Type: application/json
+
+{
+    "fragrancia": "Morango",
+    "volume": 100
+}
+
+### - Cadastrar perfume com fragrância que não existe (deve dar erro)
+POST http://localhost:3000/perfume
+Content-Type: application/json
+
+{
+    "idUsuario": 1,
+    "fragrancia": "Baunilha",
+    "volume": 100,
+    "qtde": 2,
+    "preco": 70
 }
